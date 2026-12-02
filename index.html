@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>SBER APTEKA — Концепт</title>
+<style>
+:root{--red:#ff2638;--bg:#070707;--muted:#b9b9bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:10;background:#080808e8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.logo{font-size:clamp(20px,2.4vw,30px);font-weight:950;letter-spacing:-1.5px;white-space:nowrap}
+.logo span{color:var(--red)}
+nav{display:flex;gap:clamp(12px,2.5vw,34px);font-size:12px;color:#ddd;letter-spacing:1px}
+nav a,.text-link{transition:.25s}nav a:hover,.text-link:hover{color:var(--red)}
+.header-cta{border:1px solid #ff263888;border-radius:30px;padding:12px 19px;font-size:11px;letter-spacing:1px}
+.hero{min-height:690px;position:relative;display:flex;align-items:center;padding:80px 8%;overflow:hidden;background:linear-gradient(90deg,#050505 0%,#050505e8 34%,#05050530 75%),url('assets/sber-apteka-hero.png') center 43%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--bg))}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.eyebrow{font-size:11px;letter-spacing:5px;color:#f5f5f5;margin-bottom:25px}
+h1{font-size:clamp(65px,10vw,138px);line-height:.82;letter-spacing:-.085em;font-weight:950;text-shadow:0 0 35px #ffffff30}
+h1 span{display:block;color:var(--red);text-shadow:0 0 35px #ff263866}
+.lead{font-size:clamp(17px,2vw,24px);line-height:1.45;color:#ddd;margin-top:30px;max-width:420px}
+.lead b{color:var(--red);font-weight:600}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:35px}
+.btn{display:inline-flex;align-items:center;gap:22px;padding:16px 23px;border-radius:40px;background:linear-gradient(110deg,#ff152b,#a90016);box-shadow:0 0 28px #ff263866;border:1px solid #ff8490;font-size:12px;font-weight:800;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 42px #ff2638aa}
+.btn.secondary{background:#ffffff0b;box-shadow:none;border:1px solid #ffffff55}
+.marquee{overflow:hidden;border-block:1px solid #ffffff20;background:#0d0d0f;padding:17px 0;white-space:nowrap}
+.marquee-track{display:flex;width:max-content;animation:scroll 28s linear infinite}
+.marquee span{font-size:clamp(23px,3vw,39px);font-weight:900;letter-spacing:3px;padding:0 25px;color:#eee}
+.marquee span:nth-child(even){color:var(--red)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.section{padding:105px 8%;max-width:1500px;margin:auto}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--red)}
+h2{font-size:clamp(36px,6vw,72px);letter-spacing:-.055em;line-height:1;margin:20px 0 42px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{min-height:260px;padding:28px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#19191d,#09090b);position:relative;overflow:hidden;transition:.35s}
+.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;top:-75px;background:#ff263825;filter:blur(35px)}
+.card:hover{transform:translateY(-8px);border-color:#ff2638a8;box-shadow:0 18px 55px #ff26381c}
+.card small{color:var(--red);letter-spacing:2px}
+.card h3{font-size:25px;margin:55px 0 12px}
+.card p{color:var(--muted);font-size:14px;line-height:1.65;max-width:290px}
+.card a{display:inline-block;margin-top:24px;font-size:11px;letter-spacing:1px}
+.statement{margin:0 6% 90px;padding:75px 8%;border-radius:28px;background:linear-gradient(110deg,#c90020,#ff2638 55%,#7b0014);position:relative;overflow:hidden}
+.statement:after{content:"APTEKA";position:absolute;right:-20px;bottom:-50px;font-size:clamp(90px,18vw,230px);font-weight:950;color:#ffffff12;letter-spacing:-10px}
+.statement h2{position:relative;z-index:1;margin:0;max-width:750px}
+.statement p{position:relative;z-index:1;margin-top:22px;max-width:440px;line-height:1.7;color:#ffe9eb}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer{padding:35px 8%;border-top:1px solid #ffffff1c;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#888;font-size:11px}
+
+.quick-links{max-width:1180px;margin:-38px auto 35px;position:relative;z-index:3;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick-links a{display:flex;align-items:center;gap:15px;padding:20px 23px;border:1px solid #ffffff35;border-radius:15px;background:#101014d9;backdrop-filter:blur(16px);font-size:15px;font-weight:700;transition:.3s}
+.quick-links a:hover{border-color:var(--red);background:#1b0b0e;transform:translateY(-3px)}
+.quick-links a span{font-size:10px;color:var(--red);letter-spacing:2px}
+.quick-links a b{margin-left:auto;color:var(--red);font-size:18px}
+.compact-section{padding-top:55px;padding-bottom:55px;border-bottom:1px solid #ffffff14}
+.compact-section h2{margin-bottom:15px}
+.section-copy{color:var(--muted);line-height:1.7;max-width:650px}
+
+@media(max-width:800px){.quick-links{grid-template-columns:1fr;margin:18px 5% 25px;padding:0}.quick-links a{padding:16px 18px}.compact-section{padding-top:45px;padding-bottom:45px}header{height:auto;min-height:72px;padding:15px 5%;flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}.header-cta{font-size:10px}.hero{min-height:680px;padding:65px 7%;background-position:58% center}.hero:before{content:"";position:absolute;inset:0;background:#05050555}.cards{grid-template-columns:1fr}.section{padding:75px 7%}.statement{margin:0 4% 65px;padding:55px 7%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">SBER <span>APTEKA</span></a>
+  <nav aria-label="Основная навигация">
+    <a href="#home">ГЛАВНАЯ</a><a href="#catalog">КАТАЛОГ</a><a href="#services">УСЛУГИ</a><a href="#about">О НАС</a><a href="#contacts">КОНТАКТЫ</a>
+  </nav>
+  <a class="header-cta" href="#catalog">ОТКРЫТЬ КАТАЛОГ ↗</a>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">ЗАБОТА · ЗДОРОВЬЕ · БУДУЩЕЕ</div>
+    <h1>SBER<span>APTEKA</span></h1>
+    
+    <div class="actions">
+      <a class="btn" href="#catalog">Перейти в каталог <span>➜</span></a>
+      <a class="btn secondary" href="#about">Узнать о концепции ↗</a>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-label="Бегущая строка">
+  <div class="marquee-track">
+    <span>APTEKA ✳</span><span>SBER APTEKA ✳</span><span>ЗАБОТА О ЗДОРОВЬЕ ✳</span><span>APTEKA ✳</span><span>SBER APTEKA ✳</span><span>ЗАБОТА О ЗДОРОВЬЕ ✳</span>
+    <span>APTEKA ✳</span><span>SBER APTEKA ✳</span><span>ЗАБОТА О ЗДОРОВЬЕ ✳</span><span>APTEKA ✳</span><span>SBER APTEKA ✳</span><span>ЗАБОТА О ЗДОРОВЬЕ ✳</span>
+  </div>
+</div>
+<section class="quick-links" id="catalog" aria-label="Разделы сайта">
+  <a href="#catalog-info"><span>01</span> Каталог <b>↗</b></a>
+  <a href="#care"><span>02</span> Забота <b>↗</b></a>
+  <a href="#emergency"><span>03</span> Скорая помощь <b>↗</b></a>
+</section>
+<section class="section compact-section" id="catalog-info">
+  <div class="kicker">01 / КАТАЛОГ</div>
+  <h2>Каталог</h2>
+  <p class="section-copy">Демонстрационный раздел каталога товаров.</p>
+</section>
+<section class="section compact-section" id="care">
+  <div class="kicker">02 / ЗАБОТА</div>
+  <h2>Забота</h2>
+  <p class="section-copy">Информация о сервисе и заботе о здоровье.</p>
+</section>
+<section class="section compact-section" id="emergency">
+  <div class="kicker">03 / ЭКСТРЕННАЯ ПОМОЩЬ</div>
+  <h2>Скорая помощь</h2>
+  <p class="section-copy">При экстренной ситуации звоните по местному номеру экстренных служб. Этот демонстрационный сайт не является службой скорой помощи.</p>
+</section>
+<section class="statement" id="about">
+  <h2>CARE IS<br>OUR FUTURE.</h2>
+  <p>Премиальная визуальная концепция аптечного сервиса — технологичная, яркая и понятная.</p>
+</section>
+<section class="section contact" id="contacts">
+  <div><div class="kicker">02 / CONTACT</div><h2>На связи.</h2><p style="color:#aaa;line-height:1.7">Добавьте сюда реальные контакты и ссылки проекта.</p></div>
+  <a class="btn" href="https://t.me/" target="_blank" rel="noopener">TELEGRAM ↗</a>
+</section>
+</main>
+<footer><a class="logo" href="#home">SBER <span>APTEKA</span></a><span>© 2026 · DEMO CONCEPT</span><span>Демонстрационный макет, не официальный сайт Sber</span></footer>
+</body>
+</html>
